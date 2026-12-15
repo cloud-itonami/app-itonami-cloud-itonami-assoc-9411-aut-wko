@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-aut-wko
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wkoindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-aut-wko")
+  (:iri-base "https://itonami.cloud/ns/wko-industry-rule-catalog#")
+
+  (class :wko-industry-rule-catalog/IndustryAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:wko-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :wko-industry-rule-catalog/entityId)
+    (:required [:wko-industry-rule-catalog/entityId :wko-industry-rule-catalog/officialName :wko-industry-rule-catalog/isicCode :wko-industry-rule-catalog/iso3166Code :wko-industry-rule-catalog/foundingYear :wko-industry-rule-catalog/isPublicSector :wko-industry-rule-catalog/lastVerifiedAt])
+    (:invariant "∀ rule ∈ RegulatoryRule : ∃! assoc ∈ IndustryAssociation such that assoc.associationPublishesRule(rule) ∧ assoc.isicCode = rule.domainScope")
+    (:meaning "Enforces that every RegulatoryRule must be linked to exactly one IndustryAssociation and that the association's ISIC code matches the rule's"))
+
+  (class :wko-industry-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:wko-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :wko-industry-rule-catalog/entityId)
+    (:required [:wko-industry-rule-catalog/entityId :wko-industry-rule-catalog/ruleCode :wko-industry-rule-catalog/ruleTitle :wko-industry-rule-catalog/ruleCategory :wko-industry-rule-catalog/effectiveDate :wko-industry-rule-catalog/isMandatory :wko-industry-rule-catalog/sourceUrl])
+    (:invariant "∀ member ∈ MemberOrganization, ∀ obl ∈ ComplianceObligation : member.memberSubjectToObligation(obl) → obl.sourceRule.isMandatory ∧ obl.sourc")
+    (:meaning "Guarantees that a MemberOrganization cannot be subject to a ComplianceObligation whose source rule has been revoked or expired."))
+
+  (class :wko-industry-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:wko-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :wko-industry-rule-catalog/entityId)
+    (:required [:wko-industry-rule-catalog/entityId :wko-industry-rule-catalog/obligationCode :wko-industry-rule-catalog/description :wko-industry-rule-catalog/deadlineDays :wko-industry-rule-catalog/penaltyAmount :wko-industry-rule-catalog/isEnforceable :wko-industry-rule-catalog/reviewDate])
+    (:invariant "∀ entry ∈ AuditLedgerEntry : entry.isVerified → ∀ t > entry.occurredAt : ¬∃ mutation(entry, evidenceHash) ∧ ¬∃ mutation(entry, occurredAt)")
+    (:meaning "Ensures that once an AuditLedgerEntry is marked verified, its evidenceHash and occurredAt fields cannot be modified."))
+
+  (class :wko-industry-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:wko-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :wko-industry-rule-catalog/entityId)
+    (:required [:wko-industry-rule-catalog/entityId :wko-industry-rule-catalog/memberName :wko-industry-rule-catalog/membershipTier :wko-industry-rule-catalog/membershipSince :wko-industry-rule-catalog/annualFeeEur :wko-industry-rule-catalog/isActive :wko-industry-rule-catalog/sectorCode])
+    (:invariant "∀ fact ∈ FederatedFactRecord : fact.factAxis ∈ {'municipality', 'country', 'association'} ∧ fact.isConsistent → fact.sourceRepoId ≠ fact.tar")
+    (:meaning "Validates that a FederatedFactRecord's factAxis is consistent with the target repository's declared axis (municipality, country, or associat"))
+
+  (class :wko-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:wko-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :wko-industry-rule-catalog/entityId)
+    (:required [:wko-industry-rule-catalog/entityId :wko-industry-rule-catalog/actionType :wko-industry-rule-catalog/actorId :wko-industry-rule-catalog/occurredAt :wko-industry-rule-catalog/evidenceHash :wko-industry-rule-catalog/isVerified :wko-industry-rule-catalog/notes])
+    (:invariant "∀ member ∈ MemberOrganization : member.isActive = true → ¬member.isActive = false ∧ ¬(member.isActive = false ∧ member.membershipTier = 'rev")
+    (:meaning "Enforces valid state transitions for MemberOrganization membership status (active → suspended → revoked, with no reverse from revoked)."))
+
+  (class :wko-industry-rule-catalog/FederatedFactRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:wko-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :wko-industry-rule-catalog/entityId)
+    (:required [:wko-industry-rule-catalog/entityId :wko-industry-rule-catalog/sourceRepoId :wko-industry-rule-catalog/targetRepoId :wko-industry-rule-catalog/factAxis :wko-industry-rule-catalog/syncTimestamp :wko-industry-rule-catalog/isConsistent :wko-industry-rule-catalog/adrReference])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A cross-repository fact record that links association data to municipality and country fact repositories in the cloud-itonami compliance-fact federation."))
+
+  (relation :wko-industry-rule-catalog/associationPublishesRule
+    (:from :wko-industry-rule-catalog/IndustryAssociation)
+    (:to :wko-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :wko-industry-rule-catalog/entityId))
+
+  (relation :wko-industry-rule-catalog/ruleImposesObligation
+    (:from :wko-industry-rule-catalog/RegulatoryRule)
+    (:to :wko-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :wko-industry-rule-catalog/entityId))
+
+  (relation :wko-industry-rule-catalog/associationAdmitsMember
+    (:from :wko-industry-rule-catalog/IndustryAssociation)
+    (:to :wko-industry-rule-catalog/MemberOrganization)
+    (:foreign-key :wko-industry-rule-catalog/entityId))
+
+  (relation :wko-industry-rule-catalog/memberSubjectToObligation
+    (:from :wko-industry-rule-catalog/MemberOrganization)
+    (:to :wko-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :wko-industry-rule-catalog/entityId))
+
+  (relation :wko-industry-rule-catalog/associationFederatesFact
+    (:from :wko-industry-rule-catalog/IndustryAssociation)
+    (:to :wko-industry-rule-catalog/FederatedFactRecord)
+    (:foreign-key :wko-industry-rule-catalog/entityId))
+
+  (action :wko-industry-rule-catalog/register-industry-association
+    (:target :wko-industry-rule-catalog/IndustryAssociation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an industry association record with verified primary-source data, including ISIC and ISO 3166 alignment."))
+
+  (action :wko-industry-rule-catalog/publish-regulatory-rule
+    (:target :wko-industry-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a new self-regulatory rule or update an existing rule, linking it to its parent association and triggering audit logging."))
+
+  (action :wko-industry-rule-catalog/enforce-compliance-obligation
+    (:target :wko-industry-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an enforcement action against a compliance obligation, updating penalty status and generating an audit ledger entry."))
+
+  (action :wko-industry-rule-catalog/update-member-status
+    (:target :wko-industry-rule-catalog/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Change the membership status of an organization (active, suspended, revoked) and record the transition in the audit ledger."))
+
+  (action :wko-industry-rule-catalog/verify-audit-entry
+    (:target :wko-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an audit ledger entry as independently verified against primary sources, updating the verification timestamp."))
+
+  (action :wko-industry-rule-catalog/sync-federated-fact
+    (:target :wko-industry-rule-catalog/FederatedFactRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger or record a synchronization event between this association repository and a peer fact repository in the federation."))
+
+)
