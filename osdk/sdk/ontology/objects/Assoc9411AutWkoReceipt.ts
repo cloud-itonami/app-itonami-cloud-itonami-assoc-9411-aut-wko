@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryAssociation } from './IndustryAssociation.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { Assoc9411AutWkoSchemeEntry } from './Assoc9411AutWkoSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryRule {
+export namespace Assoc9411AutWkoReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'ruleCategory'
-    | 'ruleCode'
-    | 'ruleTitle'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly imposedObligations: ComplianceObligation.ObjectSet;
-    readonly publishingAssociation: $SingleLinkAccessor<IndustryAssociation>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411AutWkoSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace RegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace RegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'RootCid'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace RegulatoryRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryRule, RegulatoryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411AutWkoReceipt, Assoc9411AutWkoReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryRule.Props = keyof RegulatoryRule.Props,
-  > = $Osdk.Instance<RegulatoryRule, OPTIONS, K>;
+    K extends keyof Assoc9411AutWkoReceipt.Props = keyof Assoc9411AutWkoReceipt.Props,
+  > = $Osdk.Instance<Assoc9411AutWkoReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryRule.Props = keyof RegulatoryRule.Props,
+    K extends keyof Assoc9411AutWkoReceipt.Props = keyof Assoc9411AutWkoReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryRule extends $ObjectTypeDefinition {
+export interface Assoc9411AutWkoReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryRule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411AutWkoReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryRule.ObjectSet;
-    props: RegulatoryRule.Props;
-    linksType: RegulatoryRule.Links;
-    strictProps: RegulatoryRule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegulatoryRule';
-    description: 'A self-regulatory rule or code of conduct published by an industry association, governing member conduct.';
-    displayName: 'Regulatory Rule';
+    objectSet: Assoc9411AutWkoReceipt.ObjectSet;
+    props: Assoc9411AutWkoReceipt.Props;
+    linksType: Assoc9411AutWkoReceipt.Links;
+    strictProps: Assoc9411AutWkoReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411AutWkoReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-AUT-WKO.';
+    displayName: 'ASSOC-9411-AUT-WKO Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      imposedObligations: $ObjectMetadata.Link<ComplianceObligation, true>;
-      publishingAssociation: $ObjectMetadata.Link<IndustryAssociation, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411AutWkoSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'OntologyVerificationState'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'ReceiptId'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'RootCid'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'SchemeEntryId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryRule';
+    rid: 'ri.Assoc9411AutWkoReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryRule = {
+export const Assoc9411AutWkoReceipt = {
   type: 'object',
-  apiName: 'RegulatoryRule',
+  apiName: 'Assoc9411AutWkoReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryRule',
+    rid: 'ri.Assoc9411AutWkoReceipt',
   },
-} satisfies RegulatoryRule & { internalDoNotUseMetadata: { rid: string } } as RegulatoryRule;
+} satisfies Assoc9411AutWkoReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411AutWkoReceipt;
