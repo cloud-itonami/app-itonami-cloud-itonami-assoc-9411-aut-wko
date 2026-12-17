@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryAssociation } from './IndustryAssociation.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { Assoc9411AutWkoConceptNode } from './Assoc9411AutWkoConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberOrganization {
+export namespace Assoc9411AutWkoCrosswalkEdge {
   export type PropertyKeys =
-    | 'annualFeeEur'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'memberName'
-    | 'membershipSince'
-    | 'membershipTier'
-    | 'sectorCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly admittingAssociation: $SingleLinkAccessor<IndustryAssociation>;
-    readonly subjectObligations: ComplianceObligation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411AutWkoConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualFeeEur'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualFeeEur: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace MemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace MemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipSince'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly membershipSince: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'TargetConceptCode'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sectorCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace MemberOrganization {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberOrganization, MemberOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411AutWkoCrosswalkEdge, Assoc9411AutWkoCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberOrganization.Props = keyof MemberOrganization.Props,
-  > = $Osdk.Instance<MemberOrganization, OPTIONS, K>;
+    K extends keyof Assoc9411AutWkoCrosswalkEdge.Props = keyof Assoc9411AutWkoCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411AutWkoCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberOrganization.Props = keyof MemberOrganization.Props,
+    K extends keyof Assoc9411AutWkoCrosswalkEdge.Props = keyof Assoc9411AutWkoCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberOrganization extends $ObjectTypeDefinition {
+export interface Assoc9411AutWkoCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberOrganization';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411AutWkoCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberOrganization.ObjectSet;
-    props: MemberOrganization.Props;
-    linksType: MemberOrganization.Links;
-    strictProps: MemberOrganization.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MemberOrganization';
-    description: 'A business or professional organization that holds membership in an industry association.';
-    displayName: 'Member Organization';
+    objectSet: Assoc9411AutWkoCrosswalkEdge.ObjectSet;
+    props: Assoc9411AutWkoCrosswalkEdge.Props;
+    linksType: Assoc9411AutWkoCrosswalkEdge.Links;
+    strictProps: Assoc9411AutWkoCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411AutWkoCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-AUT-WKO concepts to external registries.';
+    displayName: 'ASSOC-9411-AUT-WKO Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface MemberOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      admittingAssociation: $ObjectMetadata.Link<IndustryAssociation, false>;
-      subjectObligations: $ObjectMetadata.Link<ComplianceObligation, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411AutWkoConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualFeeEur'
+       *   display name: 'CanonicalTargetId'
        */
-      annualFeeEur: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface MemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface MemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberName'
+       *   display name: 'OntologyVerificationState'
        */
-      memberName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipSince'
+       *   display name: 'RepositoryAnchorId'
        */
-      membershipSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'TargetConceptCode'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorCode'
+       *   display name: 'TargetSchemeCode'
        */
-      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,23 @@ export interface MemberOrganization extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberOrganization';
+    rid: 'ri.Assoc9411AutWkoCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberOrganization = {
+export const Assoc9411AutWkoCrosswalkEdge = {
   type: 'object',
-  apiName: 'MemberOrganization',
+  apiName: 'Assoc9411AutWkoCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberOrganization',
+    rid: 'ri.Assoc9411AutWkoCrosswalkEdge',
   },
-} satisfies MemberOrganization & { internalDoNotUseMetadata: { rid: string } } as MemberOrganization;
+} satisfies Assoc9411AutWkoCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411AutWkoCrosswalkEdge;

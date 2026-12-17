@@ -1,6 +1,3 @@
-export { enforceComplianceObligation } from './actions/enforceComplianceObligation.js';
-export { publishRegulatoryRule } from './actions/publishRegulatoryRule.js';
-export { registerIndustryAssociation } from './actions/registerIndustryAssociation.js';
-export { syncFederatedFact } from './actions/syncFederatedFact.js';
-export { updateMemberStatus } from './actions/updateMemberStatus.js';
-export { verifyAuditEntry } from './actions/verifyAuditEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
